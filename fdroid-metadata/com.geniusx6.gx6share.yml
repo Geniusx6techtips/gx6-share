@@ -1,0 +1,23 @@
+Categories:
+  - Internet
+  - Connectivity
+License: MIT
+AuthorName: GeniusX6 (Adhip Pandey)
+WebSite: https://github.com/Geniusx6techtips/gx6-share
+SourceCode: https://github.com/Geniusx6techtips/gx6-share
+IssueTracker: https://github.com/Geniusx6techtips/gx6-share/issues
+Changelog: https://github.com/Geniusx6techtips/gx6-share/releases
+Name: GX6 Share
+Summary: Send files Android/iPhone/PC on home Wi-Fi, no cloud
+Description: |-
+  GX6 Share by GeniusX6 (Adhip Pandey) sends photos, files and text between Android, iPhone and PC on the same home Wi-Fi. No account, no cloud, no compression.
+
+  Tap Start receiving and scan the QR code with the other device: iPhone and PC use their browser, nothing to install on their side. A 6-digit PIN pairs the session and the phone owner approves before anything is saved. Sending to another GX6 Share phone is SHA-256 verified, with discovery on your Wi-Fi or manual address entry.
+
+  Honest security note: plain HTTP on your local network with PIN pairing and approval. Right for trusted home Wi-Fi, not public Wi-Fi. No ads, no account, no tracking, no analytics.
+
+  Free and unlimited. Created by GeniusX6 (Adhip Pandey).
+
+  GX6 Share by GeniusX6 (Adhip Pandey) is an independent, unofficial app. It is not affiliated with, endorsed by, or sponsored by Apple, Samsung or Google. All product and company names are trademarks of their respective owners and are used only to describe compatibility.
+CurrentVersion: '1.0'
+CurrentVersionCode: 1
