@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GX6 Share icon — original geometric artwork drawn with code.
+"""Share GX6 icon — original geometric artwork drawn with code.
 Created by GeniusX6 (Adhip Pandey). No copied logos, shapes or emoji.
 Family style: gx-black tile, diagonal corner, red '6' chip.
 Symbol: phone + screen with two exchange arrows, teal accent."""

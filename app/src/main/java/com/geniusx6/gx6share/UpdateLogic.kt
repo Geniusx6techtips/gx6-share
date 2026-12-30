@@ -1,4 +1,4 @@
-// GX6 Share — in-app updater, pure logic (v1.0).
+// Share GX6 — in-app updater, pure logic (v1.0).
 //
 // Version comparison, GitHub "latest release" JSON parsing, APK asset
 // selection and release-notes summarising. Deliberately free of Android

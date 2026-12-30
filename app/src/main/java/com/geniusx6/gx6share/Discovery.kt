@@ -1,4 +1,4 @@
-// GX6 Share — LAN discovery over UDP broadcast (pure JVM).
+// Share GX6 — LAN discovery over UDP broadcast (pure JVM).
 // Presence beacons while Receive is on; a QUERY from a searching
 // phone gets a unicast PRESENCE reply. No internet, no account.
 // Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited.

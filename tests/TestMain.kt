@@ -1,4 +1,4 @@
-// GX6 Share JVM tests — pure logic + loopback HTTP server proof.
+// Share GX6 JVM tests — pure logic + loopback HTTP server proof.
 // Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited.
 package com.geniusx6.gx6share
 
@@ -18,9 +18,9 @@ private fun check(name: String, cond: Boolean) {
 
 fun main() {
     // ---- discovery ----
-    val msg = DiscoveryMsg.encode("PRESENCE", "abc123", "Adhip's S26", 49316)
+    val msg = DiscoveryMsg.encode("PRESENCE", "abc123", "Example Phone", 49316)
     val parsed = DiscoveryMsg.parse(msg, msg.size, "192.168.1.46", 1000)
-    check("discovery roundtrip", parsed?.second?.name == "Adhip's S26" &&
+    check("discovery roundtrip", parsed?.second?.name == "Example Phone" &&
         parsed.second.host == "192.168.1.46" && parsed.second.port == 49316)
     check("discovery rejects junk",
         DiscoveryMsg.parse("hello".toByteArray(), 5, "1.2.3.4", 0) == null)
@@ -51,14 +51,14 @@ fun main() {
     check("mime guess", FileNames.mimeFor("IMG_1.HEIC") == "image/heic")
 
     // ---- history codec ----
-    val entries = listOf(HistoryEntry(123, "in", "Sabbu's iPhone", "a\tb.jpg", 456, true))
+    val entries = listOf(HistoryEntry(123, "in", "Example Sender Phone", "a\tb.jpg", 456, true))
     check("history roundtrip", HistoryCodec.decode(HistoryCodec.encode(entries)) == entries)
 
     // ---- updater logic ----
     check("version compare", UpdateLogic.isNewer("1.10", "1.9") &&
         !UpdateLogic.isNewer("v1.0", "1.0.0") && UpdateLogic.isNewer("1.0.1", "1.0"))
     val release = UpdateLogic.parseRelease(
-        """{"tag_name":"v1.1","name":"GX6 Share 1.1","body":"## New\n- Faster",
+        """{"tag_name":"v1.1","name":"Share GX6 1.1","body":"## New\n- Faster",
             "assets":[{"name":"notes.txt","browser_download_url":"https://x/notes.txt","size":3},
                       {"name":"GX6-Share-v1.1.apk","browser_download_url":"https://x/a.apk","size":99}]}"""
     )
@@ -122,7 +122,8 @@ private fun loopbackTests() {
     try {
         // info endpoint
         val info = http("GET", "$base/api/info")
-        check("api info", info.first == 200 && info.second.contains("Test Phone"))
+        check("api info", info.first == 200 && info.second.contains("Test Phone") &&
+            info.second.contains("\"app\":\"Share GX6\""))
 
         // PIN page without auth, download blocked
         val home = http("GET", "$base/")
@@ -183,7 +184,7 @@ private fun loopbackTests() {
         val fileA = "first file\r\n--$boundary-notreally\r\nstill file A".toByteArray()
         val fileB = ByteArray(50_000) { (it % 256).toByte() }
         val body = buildMultipart(boundary, listOf(
-            Triple("from", null, "Sabbu".toByteArray()),
+            Triple("from", null, "Example Sender".toByteArray()),
             Triple("files", "a.txt", fileA),
             Triple("files", "b.bin", fileB)
         ))

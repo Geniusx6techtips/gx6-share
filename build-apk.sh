@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GX6 Share — Android APK build without Gradle/Android Studio.
+# Share GX6 — Android APK build without Gradle/Android Studio.
 # Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited
 # Needs: JDK 17, Kotlin compiler, Android SDK platform 34 + build-tools 34.
 # Env: JAVA_HOME, KOTLINC_HOME (or kotlinc on PATH), ANDROID_SDK_ROOT.
@@ -20,8 +20,8 @@ export ANDROID_SDK_ROOT JAVA_HOME KOTLINC
 if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then
   PATH="$JAVA_HOME/bin:$PATH"; export PATH
 fi
-VERSION_CODE=1
-VERSION_NAME="1.0"
+VERSION_CODE=2
+VERSION_NAME="1.1"
 BT="$ANDROID_SDK_ROOT/build-tools/34.0.0"
 ANDROID_JAR="$ANDROID_SDK_ROOT/platforms/android-34/android.jar"
 KOTLINC="${KOTLINC:-kotlinc}"

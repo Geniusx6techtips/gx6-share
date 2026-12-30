@@ -1,4 +1,4 @@
-# Releasing GX6 Share
+# Releasing Share GX6
 
 Created by GeniusX6 (Adhip Pandey). Same push-update flow as every
 GX6 app, so installed copies prompt with the changelog.
@@ -14,7 +14,9 @@ GX6 app, so installed copies prompt with the changelog.
    `SHA256SUMS.txt` with its SHA-256.
 6. Push source to `Geniusx6techtips/gx6-share` (text via connector
    snapshot; icon PNGs via browser upload — never silently drop).
-7. Create GitHub release `vX.Y` titled `GX6 Share X.Y` with the
+7. Create GitHub release `vX.Y` titled `Share GX6 X.Y`
+   (display name since v1.1; repo `gx6-share` and asset
+   `GX6-Share-vX.Y.apk` stay unchanged for the updater) with the
    changelog as notes, attaching `GX6-Share-vX.Y.apk` +
    `SHA256SUMS.txt`. Installed apps check
    `releases/latest` and prompt with the notes.

@@ -1,13 +1,13 @@
-# Third-party licences — GX6 Share
+# Third-party licences — Share GX6
 
-Created by **GeniusX6 (Adhip Pandey)**. GX6 Share itself is MIT
-licensed — see `LICENSE`. GX6 Share uses no third-party app
+Created by **GeniusX6 (Adhip Pandey)**. Share GX6 itself is MIT
+licensed — see `LICENSE`. Share GX6 uses no third-party app
 libraries (no AndroidX, no analytics, no ads); the component below
 is the exception, credited honestly.
 
 ## Kotlin standard library
 
-The Kotlin standard library is bundled into the GX6 Share APK by the
+The Kotlin standard library is bundled into the Share GX6 APK by the
 Kotlin compiler.
 
 - Copyright JetBrains s.r.o. and Kotlin contributors.
@@ -30,5 +30,5 @@ permissions and limitations under the License.
 
 ## Android platform
 
-GX6 Share runs on Android and uses only Android framework APIs at
+Share GX6 runs on Android and uses only Android framework APIs at
 runtime; no Android platform code is bundled in the APK.

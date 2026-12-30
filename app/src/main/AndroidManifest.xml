@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- GX6 Share by GeniusX6 (Adhip Pandey) — local Wi-Fi file sharing.
+<!-- Share GX6 by GeniusX6 (Adhip Pandey) — local Wi-Fi file sharing.
      Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
@@ -8,7 +8,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-    <!-- Receive UDP discovery broadcasts from other GX6 Share devices. -->
+    <!-- Receive UDP discovery broadcasts from other Share GX6 devices. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <!-- In-app updater: Android shows its install prompt; the user
          still taps Install once. Revocable in Android Settings. -->
@@ -32,7 +32,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-            <!-- Share photos/files/text into GX6 Share from other apps. -->
+            <!-- Share photos/files/text into Share GX6 from other apps. -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
                 <action android:name="android.intent.action.SEND_MULTIPLE" />

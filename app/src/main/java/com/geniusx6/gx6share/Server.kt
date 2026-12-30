@@ -1,4 +1,4 @@
-// GX6 Share — local-network HTTP server (pure JVM, no Android imports).
+// Share GX6 — local-network HTTP server (pure JVM, no Android imports).
 //
 // Serves a clean web page so an iPhone/PC browser can send files to
 // this phone and download shared files with nothing installed on
@@ -114,7 +114,7 @@ class ShareServer(
             try {
                 route(req, out, sock.inetAddress?.hostAddress ?: "device")
             } catch (e: Exception) {
-                try { respond(out, 500, "text/plain", "GX6 Share error: ${e.message}") } catch (_: Exception) {}
+                try { respond(out, 500, "text/plain", "Share GX6 error: ${e.message}") } catch (_: Exception) {}
             }
         }
     }
@@ -198,7 +198,7 @@ class ShareServer(
         when {
             req.method == "GET" && req.path == "/api/info" ->
                 respond(out, 200, "application/json",
-                    """{"app":"GX6 Share","device":"${jsonEscape(deviceName())}","version":"1.0","pinRequired":true}""")
+                    """{"app":"Share GX6","device":"${jsonEscape(deviceName())}","version":"1.1","pinRequired":true}""")
             req.method == "GET" && req.path == "/" -> {
                 // QR link carries the PIN once; mint a session and
                 // redirect to a clean URL so the PIN leaves the bar.
@@ -258,7 +258,7 @@ class ShareServer(
                 out.flush()
                 onTransfer(HistoryEntry(System.currentTimeMillis(), "out", fromHost, item.name, item.sizeBytes, true))
             }
-            else -> respond(out, 404, "text/plain", "Not found on GX6 Share.")
+            else -> respond(out, 404, "text/plain", "Not found on Share GX6.")
         }
     }
 
@@ -369,37 +369,68 @@ class ShareServer(
 
     // ---------------- web pages ----------------
 
+    // GX design system for the browser page: same tokens as the app,
+    // light + dark, 48px targets, visible focus. Original CSS.
     private fun shell(title: String, body: String): String = """
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$title — GX6 Share</title><style>
-body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0f16;color:#eef2f7;margin:0;padding:24px}
-.card{max-width:560px;margin:0 auto;background:#131a26;border:1px solid #26324a;border-radius:18px;padding:22px}
-h1{font-size:24px;margin:0 0 4px}.sub{color:#9fb0c3;margin:0 0 18px}
-input,textarea,button{font-size:17px;border-radius:12px;border:1px solid #33415e;padding:12px;width:100%;box-sizing:border-box;margin:6px 0;background:#0b0f16;color:#eef2f7}
-button{background:#0d9488;border:0;font-weight:700;cursor:pointer}
-a{color:#2dd4bf}.file{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid #26324a}
-.note{color:#9fb0c3;font-size:13px;line-height:1.5}.msg{background:#12312c;border-radius:12px;padding:12px;margin-bottom:14px}
-.chip{display:inline-block;background:#e8262d;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px;font-weight:800}
-</style></head><body><div class="card">$body
-<p class="note">GX6 Share by GeniusX6 (Adhip Pandey) — free and unlimited.
+<meta name="color-scheme" content="light dark">
+<title>$title — Share GX6</title><style>
+:root{--bg:#f4f7fa;--surface:#fff;--surface2:#eaf0f5;--border:#cdd8e4;--text:#14202e;
+--muted:#4a5e75;--primary:#0b6e63;--on-primary:#fff;--soft:#ddf2ee;--danger:#be1822;
+--danger-soft:#fde8e9;--radius:20px}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f16;--surface:#151d2a;--surface2:#1d2839;
+--border:#2a3850;--text:#eef2f7;--muted:#a9bacd;--primary:#2dd4bf;--on-primary:#052e29;
+--soft:#123b36;--danger:#ff8a8f;--danger-soft:#3d1d22}}
+*{box-sizing:border-box}
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);
+color:var(--text);margin:0;padding:20px 16px 32px;line-height:1.45}
+.card{max-width:560px;margin:0 auto;background:var(--surface);border:1px solid var(--border);
+border-radius:var(--radius);padding:24px 22px;box-shadow:0 2px 14px rgba(10,20,35,.08)}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:16px;margin:24px 0 8px}
+.sub{color:var(--muted);margin:0 0 6px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea,button{font:inherit;font-size:16px;border-radius:14px;width:100%;
+min-height:52px;padding:12px 14px;margin:4px 0}
+input,textarea{border:1px solid var(--border);background:var(--bg);color:var(--text)}
+button{background:var(--primary);color:var(--on-primary);border:0;font-weight:700;
+cursor:pointer;margin-top:12px}
+button:active{opacity:.85}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+a{color:var(--primary);font-weight:700;display:inline-flex;align-items:center;
+min-height:48px;padding:0 6px}
+.file{display:flex;justify-content:space-between;align-items:center;gap:12px;
+padding:8px 0;border-top:1px solid var(--border);word-break:break-word}
+.note{color:var(--muted);font-size:13px;line-height:1.55}
+.msg{background:var(--soft);border-radius:14px;padding:13px 15px;margin:14px 0;font-weight:600}
+.msg.error{background:var(--danger-soft);color:var(--danger)}
+.chip{display:inline-flex;align-items:center;justify-content:center;background:#e8262d;
+color:#fff;border-radius:9px;width:30px;height:30px;font-size:18px;font-weight:800;
+vertical-align:-5px;margin-right:4px}
+.footer{margin-top:26px;border-top:1px solid var(--border);padding-top:14px}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}
+@keyframes in{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style></head><body><main class="card">$body
+<p class="note footer">Share GX6 by GeniusX6 (Adhip Pandey) — free and unlimited.
 Files travel directly on your local Wi-Fi. No account, no cloud.
 Plain HTTP on your home network: use trusted Wi-Fi only.</p>
-</div></body></html>""".trimIndent()
+</main></body></html>""".trimIndent()
 
     private fun pinPage(error: String = ""): String = shell("Enter PIN", """
-<h1><span class="chip">6</span> GX6 Share</h1>
+<h1><span class="chip">6</span> Share GX6</h1>
 <p class="sub">Send files to <b>${htmlEscape(deviceName())}</b></p>
-${if (error.isNotEmpty()) "<div class=\"msg\">${htmlEscape(error)}</div>" else ""}
+${if (error.isNotEmpty()) "<div class=\"msg error\" role=\"alert\">${htmlEscape(error)}</div>" else ""}
 <form method="post" action="/pair">
-<label>Enter the 6-digit PIN shown on the phone</label>
-<input name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" autofocus>
+<label for="pin">Enter the 6-digit PIN shown on the phone</label>
+<input id="pin" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" aria-describedby="pin-help" autofocus>
+<p class="note" id="pin-help">It is under the QR code in Share GX6 on the phone.</p>
 <button type="submit">Connect</button></form>""")
 
     private fun page(message: String = ""): String {
         val items = sharedItems()
         val filesHtml = if (items.isEmpty())
-            "<p class=\"note\">Nothing shared for download right now. Pick files in GX6 Share on the phone and they appear here.</p>"
+            "<p class=\"note\">Nothing shared for download right now. Pick files in Share GX6 on the phone and they appear here.</p>"
         else items.joinToString("") {
             "<div class=\"file\"><span>${htmlEscape(it.name)}<br><span class=\"note\">${humanSize(it.sizeBytes)}</span></span>" +
             "<a href=\"/download/${it.id}\">Download</a></div>"
@@ -408,18 +439,21 @@ ${if (error.isNotEmpty()) "<div class=\"msg\">${htmlEscape(error)}</div>" else "
         val textHtml = if (text.isBlank()) "" else
             "<h3>Text from ${htmlEscape(deviceName())}</h3><textarea rows=\"4\" readonly>${htmlEscape(text)}</textarea>"
         return shell("Connected", """
-<h1><span class="chip">6</span> GX6 Share</h1>
+<h1><span class="chip">6</span> Share GX6</h1>
 <p class="sub">Connected to <b>${htmlEscape(deviceName())}</b> — original quality, no compression.</p>
-${if (message.isNotEmpty()) "<div class=\"msg\">$message</div>" else ""}
+${if (message.isNotEmpty()) "<div class=\"msg\" role=\"status\">$message</div>" else ""}
 <h3>Send photos or files to the phone</h3>
 <form method="post" action="/upload" enctype="multipart/form-data">
-<input name="from" placeholder="Your name (optional)">
-<input type="file" name="files" multiple>
+<label for="from">Your name (optional)</label>
+<input id="from" name="from" autocomplete="name" placeholder="So the phone knows who sent it">
+<label for="files">Photos or files</label>
+<input id="files" type="file" name="files" multiple required>
 <button type="submit">Send</button></form>
 <p class="note">The phone may ask its owner to approve before saving.</p>
 <h3>Send text</h3>
 <form method="post" action="/text">
-<textarea name="text" rows="3" placeholder="Type or paste text"></textarea>
+<label for="text">Text</label>
+<textarea id="text" name="text" rows="3" placeholder="Type or paste text" required></textarea>
 <button type="submit">Send text</button></form>
 $textHtml
 <h3>Download from the phone</h3>

@@ -1,4 +1,12 @@
-# GX6 Share — staged publish checklist for parent browser
+# Share GX6 — staged publish checklist for parent browser
+
+> Rename note (30 Dec 2026): display name is now **Share GX6**
+> (was GX6 Share in v1.0) — same app, settings/data stay.
+> Package `com.geniusx6.gx6share`, repo `gx6-share` and APK
+> asset pattern `GX6-Share-vX.Y.apk` are unchanged for the
+> updater. Steps below are the original v1.0 staging; for a
+> v1.1 release use title `Share GX6 1.1`,
+> `release-notes-v1.1.md` and `GX6-Share-v1.1.apk`.
 
 Created by GeniusX6 (Adhip Pandey). Do not publish until the
 six-app apply/publish pass is done (browser contention).
@@ -19,7 +27,7 @@ six-app apply/publish pass is done (browser contention).
      ic_launcher_foreground.png, ic_launcher_background.png
    - fdroid-metadata/com.geniusx6.gx6share/en-US/images/icon.png
 4. Topics: android, file-sharing, wifi, kotlin, open-source,
-   privacy, samsung, iphone
+   privacy, samsung
 5. Release: tag `v1.0`, title `GX6 Share 1.0`, notes from
    `release-notes-v1.0.md`, assets:
    - `~/workspace/your_files/GX6-Share-v1.0.apk`

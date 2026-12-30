@@ -1,4 +1,4 @@
-// GX6 Share — QR code encoder written from the QR specification
+// Share GX6 — QR code encoder written from the QR specification
 // (byte mode, error-correction level M, versions 1-6, fixed mask 0;
 // the format information declares the mask, so any mask is valid).
 // No third-party code. JVM-testable: tests compare the module matrix

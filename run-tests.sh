@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GX6 Share tests: JVM pure-logic tests + curl loopback proof of the
+# Share GX6 tests: JVM pure-logic tests + curl loopback proof of the
 # HTTP server (pair/PIN, download, API upload + SHA-256, web
 # multipart upload, text). Copyright (c) 2026 GeniusX6 (Adhip Pandey).
 set -euo pipefail
@@ -27,7 +27,7 @@ trap 'kill $SERVE_PID 2>/dev/null || true' EXIT
 sleep 2
 PIN=$(sed -n 's/.*pin=//p' tests/build/serve.log)
 BASE=http://127.0.0.1:49417
-curl -m 4 -sf $BASE/api/info | grep -q 'Test Phone' && echo "PASS curl api info"
+curl -m 4 -sf $BASE/api/info | grep -q '"app":"Share GX6"' && curl -m 4 -sf $BASE/api/info | grep -q 'Test Phone' && echo "PASS curl api info"
 CODE=$(curl -m 4 -s -o /dev/null -w '%{http_code}' $BASE/download/0)
 [ "$CODE" = 401 ] && echo "PASS curl download blocked without PIN"
 curl -m 4 -sf -c tests/build/cookies.txt -d "pin=$PIN" $BASE/pair | grep -q 'Connected to' \
@@ -45,7 +45,7 @@ CODE=$(curl -m 10 -s -o /dev/null -w '%{http_code}' -H "X-GX6-Pin: $PIN" \
   -H "X-GX6-File: evil.bin" -H "X-GX6-Sha256: $(printf '0%.0s' $(seq 64))" \
   --data-binary @tests/build/payload.bin $BASE/api/upload)
 [ "$CODE" = 403 ] && echo "PASS curl bad SHA-256 rejected"
-curl -m 10 -sf -b tests/build/cookies.txt -F "from=Sabbu" \
+curl -m 10 -sf -b tests/build/cookies.txt -F "from=Example Sender" \
   -F "files=@tests/build/payload.bin;filename=web-photo.bin" \
   $BASE/upload | grep -q 'web-photo.bin: Saved' && echo "PASS curl web multipart upload"
 [ "$(sha256sum tests/build/received/web-photo.bin | cut -d' ' -f1)" = "$SHA" ] \

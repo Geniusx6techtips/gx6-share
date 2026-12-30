@@ -1,4 +1,4 @@
-// GX6 Share — pure core logic (no Android imports, JVM-testable).
+// Share GX6 — pure core logic (no Android imports, JVM-testable).
 // Discovery messages, PIN sessions, filename safety, transfer history
 // encoding and hashing helpers.
 // Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited.
@@ -40,7 +40,7 @@ object DiscoveryMsg {
         if (kind != "PRESENCE" && kind != "QUERY") return null
         val port = parts[4].toIntOrNull() ?: return null
         if (port !in 1..65535 || parts[2].isBlank()) return null
-        val name = dec(parts[3]).ifBlank { "GX6 Share device" }.take(60)
+        val name = dec(parts[3]).ifBlank { "Share GX6 device" }.take(60)
         return kind to DiscoveredDevice(parts[2].take(64), name, fromHost, port, nowMs)
     }
 

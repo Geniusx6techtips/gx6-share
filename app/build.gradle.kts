@@ -1,4 +1,4 @@
-// GX6 Share — native Kotlin, no third-party app libraries (no AndroidX, no maps SDK,
+// Share GX6 — native Kotlin, no third-party app libraries (no AndroidX, no maps SDK,
 // no analytics). Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited.
 plugins {
     id("com.android.application")
@@ -13,8 +13,8 @@ android {
         applicationId = "com.geniusx6.gx6share"
         minSdk = 26          // Android 8.0+
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
 
     buildTypes {

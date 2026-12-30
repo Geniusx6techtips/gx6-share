@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GX design system, dark. Copyright (c) 2026 GeniusX6 (Adhip Pandey) -->
+<resources>
+    <style name="Theme.GX6Share" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0B0F16</item>
+        <item name="android:statusBarColor">#0B0F16</item>
+        <item name="android:navigationBarColor">#151D2A</item>
+        <item name="android:colorAccent">#2DD4BF</item>
+        <item name="android:textColorPrimary">#EEF2F7</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

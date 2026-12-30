@@ -1,4 +1,4 @@
-# Signing — GX6 Share
+# Signing — Share GX6
 
 Created by GeniusX6 (Adhip Pandey).
 

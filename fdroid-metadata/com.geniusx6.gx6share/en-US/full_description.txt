@@ -1,9 +1,9 @@
-GX6 Share by GeniusX6 (Adhip Pandey) sends photos, files and text between Android, iPhone and PC on the same home Wi-Fi. No account, no cloud, no compression.
+Share GX6 by GeniusX6 (Adhip Pandey) — same app, new name (was GX6 Share); settings and data stay — sends photos, files and text between Android, iPhone and PC on the same home Wi-Fi. No account, no cloud, no compression.
 
-Tap Start receiving and scan the QR code with the other device: iPhone and PC use their browser, nothing to install on their side. A 6-digit PIN pairs the session and the phone owner approves before anything is saved. Sending to another GX6 Share phone is SHA-256 verified, with discovery on your Wi-Fi or manual address entry.
+Tap Start receiving and scan the QR code with the other device: iPhone and PC use their browser, nothing to install on their side. A 6-digit PIN pairs the session and the phone owner approves before anything is saved. Sending to another Share GX6 phone is SHA-256 verified, with discovery on your Wi-Fi or manual address entry.
 
 Honest security note: plain HTTP on your local network with PIN pairing and approval. Right for trusted home Wi-Fi, not public Wi-Fi. No ads, no account, no tracking, no analytics.
 
 Free and unlimited. Created by GeniusX6 (Adhip Pandey).
 
-GX6 Share by GeniusX6 (Adhip Pandey) is an independent, unofficial app. It is not affiliated with, endorsed by, or sponsored by Apple, Samsung or Google. All product and company names are trademarks of their respective owners and are used only to describe compatibility.
+Share GX6 by GeniusX6 (Adhip Pandey) is an independent, unofficial app. It is not affiliated with, endorsed by, or sponsored by Apple, Samsung or Google. All product and company names are trademarks of their respective owners and are used only to describe compatibility.

@@ -1,4 +1,4 @@
-// GX6 Share loopback harness: runs the server for curl checks.
+// Share GX6 loopback harness: runs the server for curl checks.
 // Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited.
 package com.geniusx6.gx6share
 
