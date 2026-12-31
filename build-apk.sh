@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Share GX6 — Android APK build without Gradle/Android Studio.
+# Builds the github flavour (with in-app updater); the fdroid
+# flavour is built by F-Droid from the Gradle fdroid flavour.
 # Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited
 # Needs: JDK 17, Kotlin compiler, Android SDK platform 34 + build-tools 34.
 # Env: JAVA_HOME, KOTLINC_HOME (or kotlinc on PATH), ANDROID_SDK_ROOT.
@@ -40,7 +42,7 @@ sed 's|<manifest |<manifest package="com.geniusx6.gx6share" |' \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME" "$WORK/res.zip"
 
 echo "== kotlin =="
-find app/src/main/java "$WORK/gen" -name '*.kt' -o -name '*.java' > "$WORK/sources.txt"
+find app/src/main/java app/src/github/java "$WORK/gen" -name '*.kt' -o -name '*.java' > "$WORK/sources.txt"
 "$KOTLINC" @"$WORK/sources.txt" -cp "$ANDROID_JAR" -d "$WORK/classes.jar"
 
 echo "== dex =="

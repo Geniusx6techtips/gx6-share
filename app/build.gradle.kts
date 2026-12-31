@@ -17,6 +17,34 @@ android {
         versionName = "1.1"
     }
 
+    // Two distribution flavours, same app:
+    //  - github: in-app updater (checks GitHub Releases, downloads APK)
+    //  - fdroid: updater compiled out (src/fdroid stub, no update
+    //    network/install code), REQUEST_INSTALL_PACKAGES and the
+    //    update-APK provider removed in the fdroid manifest overlay;
+    //    updates come from F-Droid itself. INTERNET is kept in both:
+    //    Android requires it for the local Wi-Fi sockets that are
+    //    this app's core function.
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("github") { dimension = "distribution" }
+        create("fdroid") { dimension = "distribution" }
+    }
+
+    // ApkProvider/UpdateLogic live in src/main (so run-tests.sh and
+    // build-apk.sh keep their paths) but are updater-only: exclude
+    // them from main and compile them only into the github flavour.
+    sourceSets {
+        named("main") {
+            java.exclude("**/ApkProvider.kt", "**/UpdateLogic.kt")
+        }
+        named("github") {
+            java.srcDir("src/main/java")
+            java.include("**/ApkProvider.kt", "**/UpdateLogic.kt",
+                "**/SelfUpdater.kt")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false

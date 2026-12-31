@@ -1,0 +1,1 @@
+GX6 Share 1.0: receive photos/files/text from iPhone/PC browser via QR + PIN, send to GX6 Share devices on your Wi-Fi with SHA-256 verify, share files for download and text both ways, approval before saving, history, in-app updates with changelog. Free and unlimited, no account, no cloud.

@@ -1,4 +1,4 @@
-# Share GX6 — staged publish checklist for parent browser
+# Share GX6 — publish checklist
 
 > Rename note (30 Dec 2026): display name is now **Share GX6**
 > (was GX6 Share in v1.0) — same app, settings/data stay.
@@ -16,7 +16,7 @@ six-app apply/publish pass is done (browser contention).
    "GX6 Share — send photos, files and text between Android, iPhone
    and PC on home Wi-Fi. No account, no cloud, no compression. Free
    and unlimited. Created by GeniusX6 (Adhip Pandey)."
-   Select it for Muse GitHub App access.
+   Select it for GitHub App access.
 2. Push text source via connector snapshot (all .md/.kt/.kts/.xml/
    .sh/.txt/.yml/.py files except release-keystore/, app/build/,
    tests/build/). Never upload release-keystore/ or passwords.
@@ -27,7 +27,7 @@ six-app apply/publish pass is done (browser contention).
      ic_launcher_foreground.png, ic_launcher_background.png
    - fdroid-metadata/com.geniusx6.gx6share/en-US/images/icon.png
 4. Topics: android, file-sharing, wifi, kotlin, open-source,
-   privacy, samsung
+   privacy
 5. Release: tag `v1.0`, title `GX6 Share 1.0`, notes from
    `release-notes-v1.0.md`, assets:
    - `~/workspace/your_files/GX6-Share-v1.0.apk`

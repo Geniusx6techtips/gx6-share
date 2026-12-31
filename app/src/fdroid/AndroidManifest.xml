@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Share GX6 — F-Droid flavour manifest overlay.
+     The F-Droid build has no self-updater (src/fdroid stub), so
+     REQUEST_INSTALL_PACKAGES is removed entirely and the
+     update-APK provider is dropped; updates come from F-Droid.
+     INTERNET is deliberately KEPT: Android requires it for any
+     socket, including the local Wi-Fi server/discovery/transfer
+     that is this app's core function. The fdroid build contains
+     no code that contacts the internet — only local-network
+     devices the user pairs with by QR/PIN.
+     Copyright (c) 2026 GeniusX6 (Adhip Pandey) — free, unlimited. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"
+        tools:node="remove" />
+
+    <application>
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="com.geniusx6.gx6share.apkprovider"
+            tools:node="remove" />
+    </application>
+</manifest>

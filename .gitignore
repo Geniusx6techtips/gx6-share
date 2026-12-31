@@ -4,3 +4,7 @@ app/build/
 local.properties
 *.keystore
 keystore.properties
+*.jks
+tests/build/
+*.apk
+.kotlin/

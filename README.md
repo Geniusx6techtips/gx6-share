@@ -56,8 +56,13 @@ optional update check against GitHub Releases.
 
 - Internet / network state / Wi-Fi state / Wi-Fi multicast: run the
   local server and find Share GX6 devices on your Wi-Fi.
-- Install unknown apps (optional, revocable): only so the in-app
-  updater can offer Android's install prompt; you tap Install once.
+- Install unknown apps (optional, revocable, GitHub build only):
+  only so the in-app updater can offer Android's install prompt;
+  you tap Install once. The F-Droid build (`fdroid` flavour) has
+  no self-updater and no install permission at all — updates come
+  from F-Droid. INTERNET stays in the F-Droid build because
+  Android requires it for local Wi-Fi sockets; that build only
+  ever talks to devices on your local network.
 
 Files come from the Android system picker. Share GX6 never scans
 your photos, contacts or messages.
@@ -67,8 +72,8 @@ your photos, contacts or messages.
 Download `GX6-Share-v1.1.apk` from
 [Releases](https://github.com/Geniusx6techtips/gx6-share/releases),
 verify it against `SHA256SUMS.txt`, and install (Android 8.0+).
-Future updates arrive in-app with their changelog, and through the
-GX6 F-Droid repo.
+Future updates arrive in-app with their changelog (GitHub build),
+or through F-Droid (F-Droid build, no self-updater).
 
 ## Build
 

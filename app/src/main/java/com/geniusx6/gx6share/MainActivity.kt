@@ -28,7 +28,6 @@ import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
 import android.provider.OpenableColumns
-import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
@@ -1510,7 +1509,12 @@ class MainActivity : Activity() {
                 accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
             })
         }
-        u.addView(button("Check for updates") { maybeCheckUpdates(manual = true) })
+        if (SelfUpdater.enabled) {
+            u.addView(button("Check for updates") { maybeCheckUpdates(manual = true) })
+        } else {
+            u.addView(caption("Updates come from F-Droid.")
+                .apply { setPadding(0, dp(6), 0, 0) })
+        }
         u.addView(button("What's new in $VERSION", "secondary") { showWhatsNew() })
         content.addView(u)
 
@@ -1541,8 +1545,10 @@ class MainActivity : Activity() {
             infoDialog("Permissions",
                 "Internet, network state and Wi-Fi state: run the local " +
                 "server and find Share GX6 devices on your Wi-Fi.\n\n" +
-                "Install unknown apps (optional, revocable): only so the " +
-                "in-app updater can offer Android's install prompt.\n\n" +
+                (if (SelfUpdater.enabled)
+                    "Install unknown apps (optional, revocable): only so the " +
+                    "in-app updater can offer Android's install prompt.\n\n"
+                 else "") +
                 "Files come from the Android system picker. Share GX6 " +
                 "never scans your photos, contacts or messages.")
         })
@@ -1582,8 +1588,9 @@ class MainActivity : Activity() {
             "• Tidier Settings, About and Licences\n" +
             "• The browser page other devices see is polished too\n\n" +
             "Everything from 1.0 still works the same: QR + PIN receiving, " +
-            "SHA-256 verified sends, approval before saving, history and " +
-            "in-app updates.")
+            "SHA-256 verified sends, approval before saving and history." +
+            if (SelfUpdater.enabled) " In-app updates included."
+            else " Updates come from F-Droid.")
     }
 
     private fun showLicences() {
@@ -1598,140 +1605,13 @@ class MainActivity : Activity() {
             "Share GX6 are original.")
     }
 
-    // ---------------- updater ----------------
-
+    // Self-updater lives in the flavour source sets: github checks
+    // GitHub Releases; fdroid is a no-op stub (updates via F-Droid).
     private fun maybeCheckUpdates(manual: Boolean) {
-        val now = System.currentTimeMillis()
-        val last = prefs.getLong("lastUpdateCheck", 0)
-        if (!manual && now - last < 6 * 60 * 60 * 1000L) return
-        prefs.edit().putLong("lastUpdateCheck", now).apply()
-        if (manual) { updateStatus = "Checking for updates…"; refreshIfIdle("settings") }
-        Thread {
-            try {
-                val conn = URL(
-                    "https://api.github.com/repos/Geniusx6techtips/gx6-share/releases/latest"
-                ).openConnection() as HttpURLConnection
-                conn.connectTimeout = 10_000
-                conn.readTimeout = 15_000
-                conn.setRequestProperty("Accept", "application/vnd.github+json")
-                conn.setRequestProperty("User-Agent", "GX6-Share/$VERSION")
-                if (conn.responseCode != 200) {
-                    if (manual) runOnUiThread { updateStatus = "Could not check right now — check your internet connection and try again."; refreshIfIdle("settings") }
-                    return@Thread
-                }
-                val json = conn.inputStream.bufferedReader().readText()
-                val release = UpdateLogic.parseRelease(json)
-                runOnUiThread {
-                    when {
-                        release == null ->
-                            if (manual) { updateStatus = "Could not read the latest release info."; refreshIfIdle("settings") }
-                        UpdateLogic.isNewer(release.version, VERSION) -> promptUpdate(release)
-                        manual -> { updateStatus = "Share GX6 $VERSION is up to date."; refreshIfIdle("settings") }
-                    }
-                }
-            } catch (e: Exception) {
-                if (manual) runOnUiThread { updateStatus = "Could not check right now — check your internet connection and try again."; refreshIfIdle("settings") }
-            }
-        }.start()
+        SelfUpdater.maybeCheck(this, prefs, VERSION, manual,
+            { updateStatus = it }, { refreshIfIdle("settings") }, { toast(it) })
     }
 
-    private fun promptUpdate(release: ReleaseInfo) {
-        val notes = UpdateLogic.notesSummary(release.notes)
-        AlertDialog.Builder(this)
-            .setTitle("Share GX6 ${release.version} is available")
-            .setMessage(
-                (if (notes.isNotBlank()) "$notes\n\n" else "") +
-                "Download and install? Android will ask you to tap Install once.")
-            .setPositiveButton("Download & install") { _, _ -> downloadUpdate(release) }
-            .setNegativeButton("Later", null)
-            .show()
-    }
-
-    private fun downloadUpdate(release: ReleaseInfo) {
-        val asset = release.apk
-        if (asset == null) {
-            toast("That release has no APK attached yet.")
-            return
-        }
-        if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
-            AlertDialog.Builder(this)
-                .setTitle("Allow installs from Share GX6")
-                .setMessage(
-                    "Android needs your permission for Share GX6 to install its " +
-                    "own update. Turn on \"Allow from this source\", come back, " +
-                    "and tap Check for updates again.")
-                .setPositiveButton("Open settings") { _, _ ->
-                    try {
-                        startActivity(Intent(
-                            Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                            Uri.parse("package:$packageName")))
-                    } catch (e: Exception) {
-                        toast("Open Settings → Apps → Share GX6 → Install unknown apps")
-                    }
-                }
-                .setNegativeButton("Cancel", null)
-                .show()
-            return
-        }
-        val progress = AlertDialog.Builder(this)
-            .setTitle("Downloading Share GX6 ${release.version}")
-            .setMessage("Starting…")
-            .setCancelable(false)
-            .create()
-        progress.show()
-        val cancelled = AtomicBoolean(false)
-        progress.setButton(AlertDialog.BUTTON_NEGATIVE, "Cancel") { _, _ -> cancelled.set(true) }
-        Thread {
-            try {
-                val dir = File(cacheDir, "updates").apply { mkdirs() }
-                val dest = File(dir, FileNames.sanitize(asset.name))
-                val conn = URL(asset.downloadUrl).openConnection() as HttpURLConnection
-                conn.connectTimeout = 15_000
-                conn.readTimeout = 120_000
-                conn.setRequestProperty("User-Agent", "GX6-Share/$VERSION")
-                val total = if (asset.sizeBytes > 0) asset.sizeBytes else conn.contentLengthLong
-                var done = 0L
-                conn.inputStream.use { input ->
-                    dest.outputStream().use { out ->
-                        val buf = ByteArray(64 * 1024)
-                        while (true) {
-                            if (cancelled.get()) throw InterruptedException("cancelled")
-                            val n = input.read(buf)
-                            if (n < 0) break
-                            out.write(buf, 0, n)
-                            done += n
-                            if (total > 0) {
-                                val pct = (done * 100 / total).toInt()
-                                runOnUiThread { progress.setMessage("$pct% of ${humanSize(total)}") }
-                            }
-                        }
-                    }
-                }
-                if (total > 0 && dest.length() != total) {
-                    throw IllegalStateException("download size mismatch")
-                }
-                runOnUiThread {
-                    progress.dismiss()
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        setDataAndType(ApkProvider.uriFor(dest),
-                            "application/vnd.android.package-archive")
-                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    }
-                    try {
-                        startActivity(intent)
-                    } catch (e: Exception) {
-                        toast("Downloaded, but Android could not open the installer.")
-                    }
-                }
-            } catch (e: Exception) {
-                runOnUiThread {
-                    progress.dismiss()
-                    if (!cancelled.get()) toast("Update download failed. Try again later.")
-                }
-            }
-        }.start()
-    }
 }
 
 /** Original GX line icons, drawn in code — no third-party artwork. */
